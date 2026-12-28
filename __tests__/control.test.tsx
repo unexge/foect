@@ -98,6 +98,17 @@ test('run validation', () => {
     .toEqual({});
 });
 
+test('keeps false when a default value is set', () => {
+  const wrapper = mount(
+    <Control name="foo" defaultValue={true}>
+      { control => <input type="checkbox" checked={control.value} readOnly /> }
+    </Control>,
+    { context: { form: Object.assign({}, mockForm, { getValue: () => false }) } }
+  );
+
+  expect(wrapper.find('input').prop('checked')).toBe(false);
+});
+
 test('update value', () => {
   const mockSetValue = jest.fn();
 
