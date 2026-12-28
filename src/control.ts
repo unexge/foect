@@ -73,7 +73,10 @@ class Control extends Component<Props, State> {
     this.markAsUntouched = this.markAsUntouched.bind(this);
   }
 
-  get value(): any { return this.context.form.getValue(this.props.name) || this.props.defaultValue; }
+  get value(): any {
+    const value = this.context.form.getValue(this.props.name);
+    return value === undefined ? this.props.defaultValue : value;
+  }
   get form(): Form { return this.context.form; }
   get status(): Status { return this.context.form.getStatus(this.props.name); }
   get errors(): Errors { return this.context.form.getErrors(this.props.name); }
